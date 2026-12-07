@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFICT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#home" class="brand"><img src="images/logo.png" alt="CF ICT logo"></a>
+  <nav>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Learn ICT.<br>Build the future.</h1>
+      <p>Theory, practicals and exam preparation in one class. Join CF ICT and learn step by step.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-solid">Join the class</a>
+        <a href="#lessons" class="btn btn-line">See lessons</a>
+      </div>
+    </div>
+    <figure class="hero-img slot">
+      <!-- Put your photo here: images/hero.jpg -->
+      <img src="images/hero.jpg" alt="CF ICT class">
+    </figure>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div><strong data-count="150">0</strong><span>Students</span></div>
+    <div><strong data-count="5">0</strong><span>Years teaching</span></div>
+    <div><strong data-count="95">0</strong><span>Pass rate %</span></div>
+    <div><strong data-count="40">0</strong><span>Practical sessions</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="split">
+      <figure class="slot tall">
+        <!-- images/teacher.jpg -->
+        <img src="images/teacher.jpg" alt="Teacher">
+      </figure>
+      <div class="reveal">
+        <h2>About the class</h2>
+        <p>CF ICT is an ICT class that explains every lesson in a simple way. We combine short notes, past papers and hands-on practicals so every student feels ready on exam day.</p>
+        <p>Add your name, qualifications and class details here.</p>
+        <ul class="ticks">
+          <li>Clear notes for every lesson</li>
+          <li>Weekly practical sessions</li>
+          <li>Past paper discussions</li>
+          <li>Extra help for students who need it</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="section dark-band" id="lessons">
+    <h2 class="center">Lessons</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>Theory</h3>
+        <p>Hardware, software, networks and data representation explained step by step.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Practicals</h3>
+        <p>Spreadsheets, databases, web design and programming with real exercises.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Past papers</h3>
+        <p>Timed paper practice with full answer discussions every week.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Notes &amp; videos</h3>
+        <p>Download notes and revise any time. Add your own links here.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <h2 class="center">Gallery</h2>
+    <div class="grid">
+      <figure class="slot"><img src="images/gallery1.jpg" alt="Class photo 1"></figure>
+      <figure class="slot"><img src="images/gallery2.jpg" alt="Class photo 2"></figure>
+      <figure class="slot"><img src="images/gallery3.jpg" alt="Class photo 3"></figure>
+      <figure class="slot"><img src="images/gallery4.jpg" alt="Class photo 4"></figure>
+      <figure class="slot"><img src="images/gallery5.jpg" alt="Class photo 5"></figure>
+      <figure class="slot"><img src="images/gallery6.jpg" alt="Class photo 6"></figure>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section dark-band" id="contact">
+    <div class="split">
+      <div class="reveal">
+        <h2>Contact us</h2>
+        <p>Send a message and we will reply with class times and fees.</p>
+        <ul class="info">
+          <li>Phone: 07X XXX XXXX</li>
+          <li>Email: yourname@example.com</li>
+          <li>Class: your address and timetable</li>
+        </ul>
+      </div>
+      <form class="form" id="form" method="post" action="submit.php" novalidate>
+        <label>Name<input type="text" name="name" maxlength="100" required></label>
+        <label>Phone<input type="tel" name="phone" required></label>
+        <label>Message<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-solid" type="submit">Send message</button>
+        <p class="form-note" id="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="images/logo.png" alt="CF ICT">
+  <p>&copy; <span id="year"></span> CF ICT. All rights reserved.</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+<script src="script.js"></script>
+</body>
+</html>

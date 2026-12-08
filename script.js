@@ -19,7 +19,7 @@ burger.addEventListener('click', () => setMenu(!menu.classList.contains('open'))
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
 // Highlight the current section in the menu
-const links = [...menu.querySelectorAll('a')];
+const links = [...menu.querySelectorAll('a[href^="#"]')];
 const sections = links.map(a => document.querySelector(a.getAttribute('href')));
 const spy = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -91,5 +91,67 @@ form.addEventListener('submit', async e => {
   }
   btn.disabled = false;
 });
+
+// ---------- Student login ----------
+const modal = document.getElementById('modal');
+const loginBtn = document.getElementById('loginBtn');
+const authNote = document.getElementById('authNote');
+const loginForm = document.getElementById('loginForm');
+const zoneLink = document.getElementById('zoneLink');
+let loggedIn = false;
+
+function openModal() {
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  setMenu(false);
+  setTimeout(() => loginForm.querySelector('input')?.focus(), 150);
+}
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  authNote.textContent = '';
+}
+function setStudent(student) {
+  loggedIn = !!student;
+  zoneLink.hidden = !student;
+  loginBtn.textContent = student ? 'Logout' : 'Login';
+}
+
+loginBtn.addEventListener('click', async () => {
+  if (!loggedIn) return openModal();
+  await fetch('auth.php?action=logout', { method: 'POST' });
+  setStudent(null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('mClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+loginForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = loginForm.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  authNote.textContent = 'Please wait...';
+  try {
+    const res = await fetch('auth.php?action=login', { method: 'POST', body: new FormData(loginForm) });
+    const data = await res.json();
+    authNote.textContent = data.message;
+    if (data.ok) {
+      loginForm.reset();
+      setStudent(data.student);
+      setTimeout(() => { location.href = 'zone.html'; }, 500);   // separate My Zone page
+      return;
+    }
+  } catch (err) {
+    authNote.textContent = 'Could not connect. Check your connection and try again.';
+  }
+  btn.disabled = false;
+});
+
+// Already logged in from before?  (zone pages redirect here with ?login=1 when the session ended)
+fetch('auth.php?action=me').then(r => r.json()).then(d => {
+  setStudent(d.student);
+  if (!d.student && new URLSearchParams(location.search).has('login')) openModal();
+}).catch(() => {});
 
 document.getElementById('year').textContent = new Date().getFullYear();

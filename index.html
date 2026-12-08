@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a href="#home" class="brand"><img src="logo.png" alt="CF ICT logo"></a>
+  <a href="#home" class="brand"><img src="images/logo.png" alt="CF ICT logo"></a>
   <nav>
     <ul class="menu" id="menu">
       <li><a href="#home" class="active">Home</a></li>
@@ -20,6 +20,8 @@
       <li><a href="#lessons">Lessons</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li id="zoneLink" hidden><a href="zone.html">My Zone</a></li>
+      <li><button type="button" class="login-btn" id="loginBtn">Login</button></li>
     </ul>
   </nav>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -32,13 +34,13 @@
       <h1>Learn ICT.<br>Build the future.</h1>
       <p>Theory, practicals and exam preparation in one class. Join CF ICT and learn step by step.</p>
       <div class="actions">
-        <a href="#contact" class="btn btn-solid">Join the class</a>
-        <a href="#lessons" class="btn btn-line">See lessons</a>
+        <a href="join.html" class="btn btn-solid">Join the class</a>
+        <a href="lessons.html" class="btn btn-line">See lessons</a>
       </div>
     </div>
     <figure class="hero-img slot">
       <!-- Put your photo here: images/hero.jpg -->
-      <img src="hero.jpg" alt="CF ICT class">
+      <img src="images/hero.jpg" alt="CF ICT class">
     </figure>
   </section>
 
@@ -89,9 +91,10 @@
       </article>
       <article class="card reveal">
         <h3>Notes &amp; videos</h3>
-        <p>Download notes and revise any time. Add your own links here.</p>
+        <p>Notes, past papers and class videos are available in My Zone after you log in.</p>
       </article>
     </div>
+    <p class="center more"><a href="lessons.html" class="btn btn-line">See all lessons</a></p>
   </section>
 
   <!-- GALLERY -->
@@ -136,7 +139,24 @@
   <p>&copy; <span id="year"></span> CF ICT. All rights reserved.</p>
 </footer>
 
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Student login">
+    <button type="button" class="modal-close" id="mClose" aria-label="Close">&times;</button>
+    <h2 class="modal-title">Student login</h2>
+    <form class="form auth-form" id="loginForm">
+      <p class="modal-hint">Use the Student ID the teacher sent you on WhatsApp and the password you created when you joined.</p>
+      <label>Student ID<input type="text" name="student_id" placeholder="CF9-001" autocomplete="username" autocapitalize="characters" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn-solid" type="submit">Login</button>
+    </form>
+    <p class="form-note" id="authNote" role="status"></p>
+    <p class="modal-hint">New student? <a href="join.html" class="link">Join the class</a> first.</p>
+  </div>
+</div>
+
+
+
 <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
